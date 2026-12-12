@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>愿伊集选</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fafaf7; color: #1d1d1b;
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif; }
+  header { text-align: center; padding: 4rem 1rem 2rem; }
+  header h1 { margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: .4em; padding-left: .4em; }
+  header .rule { width: 2.2rem; height: 3px; background: #c0392b; margin: 1.1rem auto; }
+  header .sub { font: 12px sans-serif; color: #8a8a84; letter-spacing: .1em; }
+  header nav { margin-top: 1rem; font: 13px sans-serif; }
+  header nav a { color: #1d1d1b; text-decoration: none; margin: 0 .9rem; border-bottom: 1px solid #1d1d1b; padding-bottom: 2px; letter-spacing: .1em; }
+  header nav a:hover { color: #c0392b; border-color: #c0392b; }
+  .grid { max-width: 1180px; margin: 0 auto; padding: 1rem 2rem 5rem; columns: 3 290px; column-gap: 3rem; }
+  .card { break-inside: avoid; margin: 0 0 2.6rem; padding-top: 1rem; border-top: 1px solid #e6e4dc; }
+  .card .top { display: flex; align-items: baseline; gap: .8rem; margin-bottom: .8rem; }
+  .card .no { font: 200 1.6rem/1 'Helvetica Neue', Arial, sans-serif; color: #d6d4cc; min-width: 2.4ch; }
+  .card h2 { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: .05em; }
+  .card h2 a { color: inherit; text-decoration: none; } .card h2 a:hover { color: #c0392b; }
+  .card h2 .frag { font-size: .6em; font-weight: 400; color: #8a8a84; letter-spacing: .1em; margin-left: .6em; white-space: nowrap; }
+  .card p { margin: 0; font-size: 1.08rem; line-height: 2.05; letter-spacing: .03em; }
+  .card p.ell { color: #b9b8b0; letter-spacing: .3em; }
+  .card .gap { height: 1rem; }
+  .card .date { font: 12px sans-serif; color: #8a8a84; margin-top: .9rem; letter-spacing: .08em; }
+  .card .tf { margin-top: .8rem; padding-top: .6rem; border-top: 1px dashed #e6e4dc; font: 12px/1.8 sans-serif; color: #8a8a84; white-space: pre-line; }
+  .card .tf b { color: #c0392b; font-weight: 500; margin-right: .6em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>愿伊集选</h1><div class="rule"></div>
+  <div class="sub" id="count"></div>
+  <nav><a href="index.html">随机读一首</a><a href="/">返回主页</a></nav>
+</header>
+<main class="grid" id="grid"></main>
+<script src="poems.js?v=20261212"></script>
+<script src="tf-notes.js?v=20261212"></script>
+<script src="common.js?v=20261212"></script>
+<script>
+var P = Poetry.list;
+document.getElementById('count').textContent = '共 ' + P.length + ' 首 · 按时间顺序';
+document.getElementById('grid').innerHTML = P.map(function (p, i) {
+  var body = Poetry.rows(p).map(function (r) {
+    return r.gap ? '<div class="gap"></div>' : '<p' + (r.ell ? ' class="ell"' : '') + '>' + r.t + '</p>';
+  }).join('');
+  var tf = p.tf ? '<div class="tf"><b>天凤帝国</b>' + Poetry.esc(p.tf) + '</div>' : '';
+  return '<article class="card" id="' + p.id + '"><div class="top"><span class="no">' + (i + 1) + '</span>' +
+    '<h2><a href="index.html#' + p.id + '">' + Poetry.esc(p.title) + '</a>' + (p.fragment ? '<span class="frag">残句</span>' : '') + '</h2></div>' + body +
+    '<div class="date">' + Poetry.esc(p.date) + '</div>' + tf + '</article>';
+}).join('');
+Poetry.fixHz(document.body);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { Poetry.fixHz(document.body); });
+</script>
+</body>
+</html>

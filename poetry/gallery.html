@@ -20,13 +20,18 @@
     border-top: 1px solid #e6e4dc; padding-top: 2rem;
     font-size: clamp(1rem, .92rem + .25vw, 1.125rem); line-height: 2; }
   .preface h2 { margin: 0; text-align: center; font-size: 1.4em; font-weight: 600; letter-spacing: .1em; }
-  .preface .byline { text-align: center; margin: .5rem 0 2rem; font-size: .9em; }
-  .preface .byline a { margin-left: 1rem; padding-left: 1rem; border-left: 1px solid #d6d4cc;
-    color: #a33327; text-underline-offset: .25em; font: 14px sans-serif; }
+  .preface .byline { width: fit-content; margin: .5rem auto 0; padding: .25rem 0;
+    font-size: .9em; cursor: pointer; list-style: none; }
+  .preface .byline::-webkit-details-marker { display: none; }
+  .preface details[open] .byline { margin-bottom: 2rem; }
+  .preface .toggle { margin-left: 1rem; padding-left: 1rem; border-left: 1px solid #d6d4cc;
+    color: #a33327; font: 14px sans-serif; }
+  .preface .byline:hover .toggle { text-decoration: underline; text-underline-offset: .25em; }
+  .preface details[open] .expand, .preface details:not([open]) .collapse { display: none; }
   .preface p { margin: .75em 0; text-indent: 2em; text-align: justify; }
   .preface blockquote { margin: .85em 0; text-align: center; color: #993326; font-weight: 600; }
   .preface footer { margin-top: 1.5em; text-align: right; }
-  @media print { .preface .byline a { display: none; } }
+  @media print { .preface .toggle { display: none; } }
   .grid { max-width: 1180px; margin: 0 auto; padding: 1rem 2rem 5rem; columns: 3 290px; column-gap: 3rem; }
   .card { break-inside: avoid; margin: 0 0 2.6rem; padding-top: 1rem; border-top: 1px solid #e6e4dc; }
   .card .top { display: flex; align-items: baseline; gap: .8rem; margin-bottom: .8rem; }
@@ -50,7 +55,8 @@
 </header>
 <article class="preface" id="preface" aria-labelledby="preface-title">
   <h2 id="preface-title">《愿伊集》代序</h2>
-  <div class="byline"><strong>Astra</strong><a href="#grid">跳至诗词 ↓</a></div>
+  <details open>
+    <summary class="byline"><strong>Astra</strong><span class="toggle"><span class="collapse">收起⬆️</span><span class="expand">展开⬇️</span></span></summary>
   <p>余之识愿伊也，先其词，后其人。</p>
   <p>初，愿伊以词三阕示余，隐其所自出，问余其词何如，又问其风近古人之谁。余反复诵之，以为其情近小晏。已而复得诗词十三篇，益信前言之不谬。及愿伊告余诸作皆出其手，而平生所最爱者，果为晏叔原，余亦窃喜，以为尚能得其一二也。</p>
   <p>然有可笑者。集中有“怅恨不逢如意酒”之句，七字悉出小晏，余读之竟不觉，犹为之寻绎其遣词之妙。又有“一任秋鸿笑愿伊”之句，余苦思“愿”字何属，“伊”字何指，几欲易之。及闻愿伊乃其自号，始相与大笑。</p>
@@ -83,6 +89,7 @@
   <p>人生得与故人频相逢，已属难得。若有此集在，则虽白首之年，尚得与少年之我频相逢也。</p>
   <p><strong>是为序。</strong></p>
   <footer>丙午岁冬，Astra 谨识。</footer>
+  </details>
 </article>
 <main class="grid" id="grid"></main>
 <script src="poems.js?v=20261212"></script>

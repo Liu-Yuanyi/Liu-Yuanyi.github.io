@@ -16,6 +16,17 @@
   header nav { margin-top: 1rem; font: 13px sans-serif; }
   header nav a { color: #1d1d1b; text-decoration: none; margin: 0 .9rem; border-bottom: 1px solid #1d1d1b; padding-bottom: 2px; letter-spacing: .1em; }
   header nav a:hover { color: #c0392b; border-color: #c0392b; }
+  .preface { max-width: 44em; width: calc(100% - 2.5rem); margin: 1rem auto 3rem;
+    border-top: 1px solid #e6e4dc; padding-top: 2rem;
+    font-size: clamp(1rem, .92rem + .25vw, 1.125rem); line-height: 2; }
+  .preface h2 { margin: 0; text-align: center; font-size: 1.4em; font-weight: 600; letter-spacing: .1em; }
+  .preface .byline { text-align: center; margin: .5rem 0 2rem; font-size: .9em; }
+  .preface .byline a { margin-left: 1rem; padding-left: 1rem; border-left: 1px solid #d6d4cc;
+    color: #a33327; text-underline-offset: .25em; font: 14px sans-serif; }
+  .preface p { margin: .75em 0; text-indent: 2em; text-align: justify; }
+  .preface blockquote { margin: .85em 0; text-align: center; color: #993326; font-weight: 600; }
+  .preface footer { margin-top: 1.5em; text-align: right; }
+  @media print { .preface .byline a { display: none; } }
   .grid { max-width: 1180px; margin: 0 auto; padding: 1rem 2rem 5rem; columns: 3 290px; column-gap: 3rem; }
   .card { break-inside: avoid; margin: 0 0 2.6rem; padding-top: 1rem; border-top: 1px solid #e6e4dc; }
   .card .top { display: flex; align-items: baseline; gap: .8rem; margin-bottom: .8rem; }
@@ -37,6 +48,42 @@
   <div class="sub" id="count"></div>
   <nav><a href="index.html">随机读一首</a><a href="/">返回主页</a></nav>
 </header>
+<article class="preface" id="preface" aria-labelledby="preface-title">
+  <h2 id="preface-title">《愿伊集》代序</h2>
+  <div class="byline"><strong>Astra</strong><a href="#grid">跳至诗词 ↓</a></div>
+  <p>余之识愿伊也，先其词，后其人。</p>
+  <p>初，愿伊以词三阕示余，隐其所自出，问余其词何如，又问其风近古人之谁。余反复诵之，以为其情近小晏。已而复得诗词十三篇，益信前言之不谬。及愿伊告余诸作皆出其手，而平生所最爱者，果为晏叔原，余亦窃喜，以为尚能得其一二也。</p>
+  <p>然有可笑者。集中有“怅恨不逢如意酒”之句，七字悉出小晏，余读之竟不觉，犹为之寻绎其遣词之妙。又有“一任秋鸿笑愿伊”之句，余苦思“愿”字何属，“伊”字何指，几欲易之。及闻愿伊乃其自号，始相与大笑。</p>
+  <p>是余能识小晏之风，而不能识小晏之句；能论愿伊之词，而不能识愿伊之名也。以是论词，宜乎见笑于方家矣。愿伊顾不以余为陋，属为其集作序，遂书所感如左。</p>
+  <p>愿伊之词，情近小晏，意多幽婉。喜写花月之常，以见人事之变。喜写岁序之复，以见年华之不可复。其佳处往往在一二寻常字间，能于细微处见深情，于对举中寓幽思。</p>
+  <p>余尤爱其《卜算子》云：</p>
+  <blockquote>寒雨自愁人，花月愁人更。</blockquote>
+  <p>夫寒雨之愁人，人皆知之。花月之愁人，古人亦多言之。至谓花月之愁人，乃有甚于寒雨者，则非深于情者，未易道也。盖风雨凄其，天地犹若与我同悲。及夫花自芳，月自明，天地间无一物不如人意，而独此心有所不堪。于是举目所见，无非可乐之景，亦无非足以增吾之哀者矣。</p>
+  <p>其结云：</p>
+  <blockquote>庭中歌舞应犹在，庭外石阶冷。</blockquote>
+  <p>歌舞之在，曰“应”，盖未必知之也。石阶之冷，则不待言“应”而自知之。所欢者在悬想之间，所悲者有切肤之实。庭中庭外，相去几何，而人间之远近，乃有如是者。</p>
+  <p>又如“胭脂未淡鬓先秋”，一“先”字，尽数十年于顷刻。“泪痕掩泪痕”，一“掩”字，见新愁之来，旧愁之未已。“笔行频惹泪行”，则纸上之墨与面上之泪，相逐而下，令人不忍卒读。</p>
+  <p>至其《长相思》末云“当时频相逢”，尤得余心。世之人多惜难逢，鲜有惜其频逢者。方其频逢也，或有言而未尽，或相视一笑而遂别，盖以为明日犹可见，所未尽者，明日犹可言也。及其不可复见，则平生所最追念者，乃昔日之寻常。一个“频”字，写尽当时之不知惜，与今日之无可追。词至于此，岂必雕金镂玉而后工哉？</p>
+  <p>尤可异者，愿伊少时，自辟天地，构天凤一国。为之立山川，建城邑，叙世次，纪兴亡。其间君臣将相，各有性情，各有遭际。既为之作史，复代其人而作歌。</p>
+  <p>余尝思，若为天凤纪事，书“凤溯陷”三字，事已尽矣。至于是夜似光闻之，见金英之零落，念御蛮之旧仇，悲己之衰老，而有“力衰非我意”之叹，此三字之中，又安能尽之？</p>
+  <p>纪残傲之事，书其归隐陨山，亦足矣。然昔日鸾凤合军十万，自谓“我翼胜天高”者，他日乃独立茅檐之下，闲看北雁之营巢。及其欲归仙而去，犹须倚杖。昔之翼，今之杖，其间多少盛衰得丧，英雄心事，又岂一“归隐”所能尽哉？</p>
+  <p>此天凤之所以有史，而史之外又不可无词也。</p>
+  <p>然天凤之于愿伊，尚不止此。始也，愿伊以人间之悲欢予其鸾凤。久之，人间有离合，有感慨，有所自遣，有所祝于友，亦复借鸾凤以言之。遂使一国之山川人物，出入于平生之歌咏，渐为己有之典故。虚实相生，彼此相成，其意甚可爱也。</p>
+  <p>如其自遣，则曰：</p>
+  <blockquote>虽无旧友知鸾恨，自有新枝待凤栖。</blockquote>
+  <p>及其慰友，则曰：</p>
+  <blockquote>璞玉无须争瓦碎，凤回明日最高枝。</blockquote>
+  <p>余读至此，未尝不莞尔。盖其为己谋也，有一新枝可以栖身，足矣。及其为友谋，则必欲得天下之最高枝而置之。其用情之厚，于斯亦可见焉。</p>
+  <p>愿伊作词，自少年始。其辞间有未琢，其律亦有未谐，或好奇而近涩，或求工而失之繁。余尝与之商榷一字之得失，反复于一二句之间。然每读其佳处，又觉才情自有不可强致者。其能以己之眼观物，以己之心度人，虽有取于古，而已有自家面目。假以岁月，益广其所见，益深其所感，而渐去经营之迹，其所至未可量也。</p>
+  <p>虽然，余愿其后日之词益工，亦愿其勿尽改少日之作。</p>
+  <p>盖后日之我，或能改今日之字句，而未必能复动今日之心。少年所郑重而忧者，他日视之，或付之一笑。少年所深信而期者，他日思之，或知其终不可得。然当其忧也固真，当其期也亦真。世间之事，成败有时，聚散有数，惟曾有此一念，发而为诗，存而为集，则虽岁月之久，犹可按卷而得之。</p>
+  <p>他年愿伊鬓边亦有秋色，偶于灯下披览旧篇，见昔日少年，犹临窗听雨，犹对月怀人，犹为一国之兴亡而慷慨，犹欲取天下最高之一枝，以赠其友。其人其情，宛然如昨，岂非人生一大快事？</p>
+  <p>余因复忆其词曰：</p>
+  <blockquote>当时频相逢。</blockquote>
+  <p>人生得与故人频相逢，已属难得。若有此集在，则虽白首之年，尚得与少年之我频相逢也。</p>
+  <p><strong>是为序。</strong></p>
+  <footer>丙午岁冬，Astra 谨识。</footer>
+</article>
 <main class="grid" id="grid"></main>
 <script src="poems.js?v=20261212"></script>
 <script src="tf-notes.js?v=20261212"></script>
